@@ -1,41 +1,28 @@
 import express from "express";
+import {logger} from "./middleware/logger.js";
+import {countViews} from "./middleware/stats.js";
+import pagesRouter from "./routes/pages.js";
+import listsRouter from "./routes/lists.js";
+import apiRouter from "./routes/api.js";
 
 const app = express();
-const userExample = {rows:[{"id":"taro", "password":"abc"},{"id":"hanako", "password":"efg"}]};
-const userNothing = {rows:[]};
 
+// /views テンプレートエンジンにejsファイルを採用する
 app.set('view engine', 'ejs');
 
+// /middleware ミドルウェアの設定
+app.use(logger);
+app.use(countViews);
+
+// /public 静的ファイルを保管する
 app.use(express.static("public"));
 
-app.get("/", (req, res) => {
-    const result = userExample;
-    res.render('list', {users: result.rows});
-});
+// /router ルーティングを設定する
+app.use("/", pagesRouter );
+app.use("/lists", listsRouter);
+app.use("/api", apiRouter);
 
-app.get("/add", (req, res) => {
-    res.render('add');
-});
-
-app.get("/list", (req, res) => {
-    const result = userExample;
-    res.render('list', {users: result.rows});
-});
-
-app.get("/list/:id" , (req, res) => {
-    const result = {rows:[userExample.rows.find((user) => user.id === req.params.id)]};
-    if(!result.rows[0]) {
-        res.render('list', {users: userNothing.rows});
-    }
-    res.render('list', {users: result.rows});
-    
-});
-
-app.get("/api", (req, res) => {
-    const result = userExample;
-    res.json({users: result.rows});
-});
-
+// 404エラー設定
 app.use((req, res) => {
     res.status(404).render("not-found", { message : "ページが見つかりません"});
 });
