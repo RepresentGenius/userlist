@@ -7,9 +7,9 @@ import express from "express";
 const router = express.Router();
 
 // ルートパス
-// /listにリダイレクトする
+// /usersにリダイレクトする
 router.get('/', (req, res) => {
-    res.redirect('/lists');
+    res.redirect('/users');
 });
 
 export default router;
