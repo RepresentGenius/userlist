@@ -2,7 +2,7 @@ import express from "express";
 import {logger} from "./middleware/logger.js";
 import {countViews} from "./middleware/stats.js";
 import pagesRouter from "./routes/pages.js";
-import listsRouter from "./routes/lists.js";
+import usersRouter from "./routes/users.js";
 import apiRouter from "./routes/api.js";
 
 const app = express();
@@ -19,7 +19,7 @@ app.use(express.static("public"));
 
 // /router ルーティングを設定する
 app.use("/", pagesRouter );
-app.use("/lists", listsRouter);
+app.use("/users", usersRouter);
 app.use("/api", apiRouter);
 
 // 404エラー設定

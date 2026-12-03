@@ -1,0 +1,15 @@
+<%- include("partials/header") %>
+<div class="container">
+    <h1 class="title">ユーザー情報</h1>
+    <table>
+        <tr>
+            <thead><th><p>ID</p></th></thead>
+            <tbody><td><p><%= user.id %></p></td></tbody>
+        </tr>
+        <tr>
+            <thead><th><p>Password</p></th></thead>
+            <tbody><td><p><%= user.password %></p></td></tbody>
+        </tr>
+    </table>
+</div>
+<%- include("partials/footer") %>
