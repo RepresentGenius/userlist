@@ -18,7 +18,6 @@ const router =  express.Router();
 // /users
 // userlist内のすべてのレコードを表示する
 router.get("/", async (req, res) => {
-<<<<<<< HEAD
     const users = await User.findAll({
         order:[["userid","ASC"]],
     });
