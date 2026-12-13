@@ -1,11 +1,14 @@
+import "dotenv/config";
 import express from "express";
 import {logger} from "./middleware/logger.js";
 import {countViews} from "./middleware/stats.js";
 import pagesRouter from "./routes/pages.js";
 import usersRouter from "./routes/users.js";
 import apiRouter from "./routes/api.js";
+import db from "./models/index.js";
 
 const app = express();
+const PORT =  process.env.PORT || 3000;
 
 // /views テンプレートエンジンにejsファイルを採用する
 app.set('view engine', 'ejs');
@@ -27,4 +30,17 @@ app.use((req, res) => {
     res.status(404).render("not-found", { message : "ページが見つかりません"});
 });
 
-app.listen(3000);
+async function startServer() {
+    try{
+        await db.sequelize.authenticate();
+        console.log("PostgreSQL connected.");
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    } catch (err) {
+        console.error("DB connection failed:", err);
+        process.exit(1);
+    }
+}
+
+startServer();
