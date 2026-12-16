@@ -34,8 +34,9 @@ export default (sequelize, DataTypes) => {
         // ※ここにテーブルのカラム定義を書く（id, createdAt, updatedAt は自動認識されます）
         userid:{
           type: DataTypes.INTEGER,
+          autoIncrement: true,
           primaryKey: true,
-          allowNull:false,
+          allowNull: false,
         },
         username: {
             type: DataTypes.STRING,

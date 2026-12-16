@@ -4,6 +4,7 @@ import {logger} from "./middleware/logger.js";
 import {countViews} from "./middleware/stats.js";
 import pagesRouter from "./routes/pages.js";
 import usersRouter from "./routes/users.js";
+import addRouter from "./routes/add.js";
 import apiRouter from "./routes/api.js";
 import db from "./models/index.js";
 
@@ -21,8 +22,10 @@ app.use(countViews);
 app.use(express.static("public"));
 
 // /router ルーティングを設定する
+app.use(express.urlencoded({extended:false}));
 app.use("/", pagesRouter );
 app.use("/users", usersRouter);
+app.use("/add", addRouter);
 app.use("/api", apiRouter);
 
 // 404エラー設定
