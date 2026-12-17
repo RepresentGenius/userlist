@@ -151,6 +151,19 @@ th p, td p {
     font-size: 30px;
 }
 
+.calendar-wrapper {
+    max-width: 700px;
+    min-width: 140px;
+    max-height: 500px;
+    min-height: 100px;
+}
+.calendar-container {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-template-rows: repeat(6, 1fr);
+    gap: 0px;
+}
+
 footer {
     background-color: #4A5568;
     width: 100%;
