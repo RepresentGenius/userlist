@@ -152,16 +152,61 @@ th p, td p {
 }
 
 .calendar-wrapper {
+    width: 100%;
     max-width: 700px;
     min-width: 140px;
-    max-height: 500px;
-    min-height: 100px;
+    height: 350px;
+    min-height: 140px;
 }
 .calendar-container {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-template-rows: repeat(6, 1fr);
+    width: 100%;
+    height: 100%;
+    display:grid;
+    grid-template-columns: repeat(7, minmax(0,1fr));
+    grid-template-rows: repeat(7, minmax(0,1fr));
     gap: 0px;
+}
+.grid__item {
+    width:100%;
+    height:100%;
+}
+.calendar-head {
+    width:100%;
+    height:100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #1B2A4A;
+    color: #F7F9FC;
+}
+.calendar-form{
+    width:100%;
+    height:100%;
+    margin:0;
+    padding:0;
+    display: flex;
+    align-items:center;
+    justify-content: center;
+}
+.calendar-button{
+    width: 99%;
+    height: 99%;
+    margin: 0;
+    padding: 0;
+    background-color:#F7F9FC
+}
+
+.calendar-disabled{
+    width: 99%;
+    height: 99%;
+    margin: 0;
+    padding: 0;
+    background-color:#4A5568;
+}
+
+.calendar-button:hover{
+    filter: brightness(0.8);
 }
 
 footer {

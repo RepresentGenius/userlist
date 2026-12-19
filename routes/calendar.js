@@ -9,8 +9,9 @@ const router = express.Router();
 
 // /calendarを表示する
 router.get('/', (req, res) => {
-    const date = new Date();
-    const { head, body } = calendarController.getCalendar(date);
+    const year = req.query.year;
+    const month = req.query.month;
+    const { head, body } = calendarController.getCalendarTable(year, month);
     res.render('calendar', { head, body });
 });
 

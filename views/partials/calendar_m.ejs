@@ -1,8 +1,18 @@
 <div class="calendar-container">
     <% for(let i = 0; i < head.length; i++) { %>
-        <div class="grid__item"><%= head[i] %></div>
+        <div class="grid__item">
+            <p class="calendar-head"><%= head[i] %></p>
+        </div>
     <% } %>
     <% for(let i = 0; i < body.length; i++) { %>
-        <div class="grid__item"><%= body[i] %></div>
+        <div class="grid__item">
+            <form class="calendar-form" action="/date" method="POST">
+                <% if(i % 7 === 0 || body[i]=="") { %>
+                    <input class="calendar-disabled" type="button" id="date" name="date" value="<%= body[i] %>" disabled/>
+                <% } else { %>
+                    <input class="calendar-button" type="button" id="date" name="date" value="<%= body[i] %>"/>
+                <% } %>
+            </form>
+        </div>
     <% } %>
 </div>
